@@ -12,10 +12,16 @@ import jakarta.persistence.Table;
 public class SinhVien {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "\"MaSV\"")
+    @Column(name = "MaSV")
     private Integer maSV;
     @Column(name = "\"HoTen\"")
     private String hoTen;
+
+    @Column(name = "\"Email\"")
+    private String email;
+
+    @Column(name = "\"SoDienThoai\"")
+    private String soDienThoai;
 
     @Column(name = "\"NgaySinh\"")
     private String ngaySinh;
@@ -36,4 +42,20 @@ public class SinhVien {
     public void setGioiTinh(String gioiTinh) { this.gioiTinh = gioiTinh; }
     public String getLop() { return lop; }
     public void setLop(String lop) { this.lop = lop; }
+    
+public String getEmail() {
+    return email;
+}
+
+public void setEmail(String email) {
+    this.email = email;
+}
+
+public String getSoDienThoai() {
+    return soDienThoai;
+}
+
+public void setSoDienThoai(String soDienThoai) {
+    this.soDienThoai = soDienThoai;
+}
 }

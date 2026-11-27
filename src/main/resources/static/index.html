@@ -2,266 +2,586 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<title>School Manager - Quản lý sinh viên</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduManage | Quản lý sinh viên</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; display: flex; min-height: 100vh; }
-
-    /* Sidebar */
-    .sidebar { width: 240px; background: #2b3348; color: #fff; }
-    .sidebar-header { display: flex; align-items: center; gap: 10px; padding: 20px; font-size: 18px; font-weight: 600; }
-    .sidebar-header .logo { width: 36px; height: 36px; background: #4f6ef7; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
-    .sidebar-menu { list-style: none; margin-top: 10px; }
-    .sidebar-menu li { padding: 12px 20px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .sidebar-menu li.active { background: #3b4364; border-left: 3px solid #4f6ef7; }
-
-    /* Main */
-    .main { flex: 1; }
-    .topbar { background: #fff; padding: 16px 30px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #e5e7eb; color: #444; }
-    .content { padding: 30px; }
-    .content h1 { font-weight: 500; color: #222; margin-bottom: 4px; }
-    .breadcrumb { text-align: right; margin-top: -30px; color: #6b7fd7; font-size: 14px; }
-
-    .card { background: #fff; border-radius: 10px; margin-top: 20px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
-    .card-header h3 { font-weight: 500; font-size: 16px; color: #333; }
-
-    .search-box { display: flex; gap: 10px; align-items: center; }
-    .search-box input { padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; width: 260px; }
-    .btn { border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 6px; }
-    .btn-primary { background: #3b6ef6; color: #fff; }
-    .btn-success { background: #2e7d32; color: #fff; }
-
-    table { width: 100%; border-collapse: collapse; }
-    th { text-align: left; padding: 12px 10px; border-bottom: 2px solid #eee; color: #444; font-size: 14px; }
-    td { padding: 12px 10px; border-bottom: 1px solid #f0f0f0; font-size: 14px; color: #333; }
-    tr:hover { background: #fafbff; }
-
-    .action-icons { display: flex; gap: 8px; }
-    .icon-btn { width: 30px; height: 30px; border-radius: 6px; border: 1px solid #ddd; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #555; }
-    .icon-btn:hover { background: #f0f0f0; }
-    .icon-btn.danger:hover { background: #fdecea; color: #d32f2f; border-color: #f5c2c0; }
-
-    /* Modal */
-    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); align-items: center; justify-content: center; z-index: 100; }
-    .overlay.show { display: flex; }
-    .modal { background: #fff; border-radius: 10px; width: 420px; padding: 24px; }
-    .modal h3 { margin-bottom: 16px; }
-    .modal label { display: block; margin-top: 12px; font-size: 13px; color: #555; }
-    .modal input, .modal select { width: 100%; padding: 8px 10px; margin-top: 4px; border: 1px solid #ddd; border-radius: 6px; }
-    .modal-actions { margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px; }
-    .btn-secondary { background: #eee; color: #333; }
-    .empty { text-align: center; color: #999; padding: 30px; }
+:root{--navy:#172554;--navy2:#1e3a8a;--blue:#3b82f6;--blue-light:#eff6ff;--ink:#172033;--muted:#718096;--line:#e7ecf3;--bg:#f5f7fb;--green:#15966a;--red:#dc4c64;--amber:#d97706;--shadow:0 8px 28px rgba(25,42,70,.07)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px}button,input,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:252px;flex-shrink:0;background:linear-gradient(180deg,#172554,#1e293b);color:#dbeafe;padding:22px 14px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 30px;color:white}.brand-logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#60a5fa,#2563eb);display:grid;place-items:center;font-size:19px;box-shadow:0 7px 16px #2563eb55}.brand strong{display:block;font-size:16px;letter-spacing:.1px}.brand small{display:block;color:#9fb4d8;font-size:11px;margin-top:4px}.nav-label{font-size:10px;letter-spacing:1.3px;color:#8da4c9;padding:10px 14px}.nav{list-style:none;padding:0;margin:0}.nav button{border:0;background:transparent;color:#c6d3e8;width:100%;padding:12px 14px;border-radius:10px;display:flex;align-items:center;gap:13px;text-align:left;margin:3px 0}.nav button i{width:18px;text-align:center;font-size:15px}.nav button:hover,.nav button.active{background:#ffffff16;color:#fff}.nav button.active{box-shadow:inset 3px 0 #60a5fa}.side-bottom{margin-top:auto;border-top:1px solid #ffffff1c;padding:18px 10px 0;color:#a8bad5;font-size:11px;line-height:1.7}.connection{display:flex;align-items:center;gap:7px;margin-bottom:8px}.dot{width:8px;height:8px;border-radius:50%;background:#f59e0b;display:inline-block}.dot.online{background:#34d399}.main{min-width:0;flex:1}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:18px}.top-left{display:flex;align-items:center;gap:14px}.mobile-menu{display:none;border:0;background:#f1f5f9;border-radius:9px;width:38px;height:38px}.top-title{font-weight:700;font-size:14px}.top-subtitle{font-size:12px;color:var(--muted);margin-top:4px}.profile{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;background:#dbeafe;color:#1d4ed8;border-radius:50%;display:grid;place-items:center;font-weight:800}.profile strong{display:block;font-size:12px}.profile small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.content{padding:28px 32px 36px;max-width:1600px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:22px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.3px;margin-bottom:8px}.page-head h1{font-size:27px;margin:0 0 8px;letter-spacing:-.8px}.page-head p{color:var(--muted);margin:0;line-height:1.6}.btn{border:1px solid transparent;border-radius:9px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:12px;transition:.18s}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--blue);color:white;box-shadow:0 5px 12px #3b82f625}.btn-primary:hover{background:#2563eb}.btn-light{background:#fff;border-color:var(--line);color:#475569}.btn-light:hover{background:#f8fafc}.btn-danger{background:#fff1f2;color:#be123c;border-color:#ffe4e6}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px 20px;box-shadow:0 3px 10px #17255405;min-width:0}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;gap:8px}.stat-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;font-size:16px}.ic-blue{background:#eff6ff;color:#2563eb}.ic-green{background:#ecfdf5;color:#059669}.ic-purple{background:#f5f3ff;color:#7c3aed}.ic-orange{background:#fff7ed;color:#ea580c}.stat-value{font-size:27px;font-weight:800;letter-spacing:-.8px;margin-top:14px}.stat-note{font-size:11px;color:#94a3b8;margin-top:5px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:21px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}.panel-title h2{font-size:15px;margin:0 0 5px}.panel-title p{font-size:11px;color:var(--muted);margin:0}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.search{position:relative}.search i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#94a3b8}.search input{width:270px;max-width:100%;padding:10px 12px 10px 35px;border:1px solid #dce3ed;border-radius:9px;outline:none;background:#fbfcfe}.search input:focus,.field input:focus,.field select:focus{border-color:#60a5fa;box-shadow:0 0 0 3px #3b82f615}.filter-select{padding:10px;border:1px solid #dce3ed;border-radius:9px;color:#475569;background:white;outline:none}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}thead{background:#f8fafc}th{padding:13px 18px;text-align:left;color:#64748b;font-size:10px;letter-spacing:.65px;text-transform:uppercase;font-weight:700;border-bottom:1px solid var(--line)}td{padding:14px 18px;border-bottom:1px solid #edf1f6;color:#334155;font-size:12px}tbody tr:hover{background:#fafcff}tbody tr:last-child td{border-bottom:0}.student-cell{display:flex;align-items:center;gap:10px}.student-avatar{width:34px;height:34px;border-radius:10px;background:#e0e7ff;color:#4338ca;display:grid;place-items:center;font-size:11px;font-weight:800;flex-shrink:0}.student-name{font-weight:700;color:#1e293b}.student-email{color:#8491a5;font-size:11px;margin-top:4px}.id-pill{background:#f1f5f9;color:#475569;border-radius:6px;padding:5px 7px;font-weight:700;font-size:11px}.class-pill{background:#eff6ff;color:#1d4ed8;border-radius:6px;padding:5px 8px;font-weight:600;font-size:11px}.action-group{display:flex;gap:5px}.icon-btn{width:30px;height:30px;border:1px solid #e2e8f0;border-radius:8px;background:white;color:#64748b}.icon-btn:hover{background:#eff6ff;color:#2563eb;border-color:#bfdbfe}.icon-btn.del:hover{background:#fff1f2;color:#e11d48;border-color:#fecdd3}.empty-state{text-align:center;padding:44px 20px;color:#94a3b8}.empty-state i{font-size:27px;margin-bottom:12px;display:block}.empty-state strong{color:#475569;display:block;margin-bottom:6px}.panel-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 22px;border-top:1px solid var(--line);color:#8491a5;font-size:11px;flex-wrap:wrap}.pagination{display:flex;align-items:center;gap:6px}.page-btn{border:1px solid var(--line);background:#fff;color:#64748b;border-radius:7px;padding:7px 10px;font-size:11px}.page-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}.page-btn:disabled{opacity:.4;cursor:not-allowed}.footer{padding:22px 0 0;text-align:center;color:#9aa5b5;font-size:11px}.overlay{position:fixed;inset:0;background:#0f172a88;display:none;align-items:center;justify-content:center;padding:18px;z-index:100;backdrop-filter:blur(3px)}.overlay.show{display:flex}.modal{width:min(650px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:17px;box-shadow:0 25px 80px #0f172a40}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;padding:22px 24px;border-bottom:1px solid var(--line)}.modal-head h3{margin:0 0 6px;font-size:17px}.modal-head p{margin:0;color:var(--muted);font-size:11px}.close-btn{width:32px;height:32px;border:0;border-radius:8px;background:#f1f5f9;color:#64748b}.modal-body{padding:22px 24px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field label{display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:7px}.required{color:#e11d48}.field input,.field select{width:100%;padding:11px 12px;border:1px solid #dce3ed;border-radius:9px;outline:none;color:#334155;background:white}.field small{display:block;color:#94a3b8;font-size:10px;margin-top:6px}.form-error{display:none;background:#fff1f2;color:#be123c;border-radius:8px;padding:10px 12px;font-size:12px;margin-bottom:15px}.modal-foot{padding:16px 24px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.detail-item{padding:13px;border:1px solid var(--line);border-radius:10px}.detail-item span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#94a3b8;margin-bottom:7px}.detail-item strong{font-size:13px;overflow-wrap:anywhere}.toast-wrap{position:fixed;right:22px;top:22px;z-index:200;display:flex;flex-direction:column;gap:9px;width:min(360px,calc(100vw - 32px))}.toast{display:flex;gap:11px;align-items:flex-start;background:#fff;padding:14px 16px;border-radius:12px;box-shadow:0 12px 35px #0f172a25;border:1px solid var(--line);animation:slide .2s ease}.toast i{margin-top:2px}.toast.success i{color:var(--green)}.toast.error i{color:var(--red)}.toast.info i{color:var(--blue)}.toast strong{display:block;font-size:12px;margin-bottom:4px}.toast p{margin:0;color:#64748b;font-size:11px;line-height:1.5}@keyframes slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}.loading{padding:35px;text-align:center;color:#64748b}.spinner{width:22px;height:22px;border:2px solid #dbeafe;border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px}@keyframes spin{to{transform:rotate(360deg)}}.mobile-overlay{display:none}
+@media(max-width:1100px){.sidebar{width:220px}.content{padding:24px 20px}.topbar{padding:0 20px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.search input{width:220px}}
+@media(max-width:760px){.sidebar{position:fixed;z-index:120;left:-270px;top:0;bottom:0;width:252px;transition:left .2s}.sidebar.open{left:0}.mobile-overlay.show{display:block;position:fixed;inset:0;background:#0f172a80;z-index:110}.mobile-menu{display:grid;place-items:center}.topbar{height:64px;padding:0 15px}.content{padding:22px 14px}.page-head h1{font-size:23px}.profile-info{display:none}.stats{gap:10px}.stat{padding:15px}.stat-value{font-size:23px}.panel-head{padding:17px}.toolbar{width:100%}.search{flex:1;min-width:180px}.search input{width:100%}.toolbar .btn{padding:10px}.panel-foot{padding:14px 17px}.form-grid,.detail-grid{grid-template-columns:1fr}.modal-body{padding:18px}.modal-head,.modal-foot{padding:17px 18px}.brand{padding-bottom:22px}}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat-top{font-size:10px}.stat-icon{width:31px;height:31px}.stat-value{font-size:21px}.page-head .btn{width:100%}.page-head>div:last-child{width:100%}.toolbar .btn span{display:none}.toolbar .btn{width:39px;padding:0}.filter-select{max-width:115px}.panel-title h2{font-size:14px}}
+.page-view[hidden]{display:none}.class-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.class-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 3px 10px #17255405}.class-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.class-card h2{font-size:16px;margin:0 0 6px}.class-card p{color:var(--muted);font-size:12px;margin:0}.class-count{width:42px;height:42px;border-radius:12px;background:#eff6ff;color:#2563eb;display:grid;place-items:center;font-weight:800}.class-card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.schedule-tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.schedule-table td{white-space:normal}.day-badge{display:inline-flex;padding:5px 8px;border-radius:7px;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:700}.timetable-wrap{overflow:auto}.timetable{min-width:760px;table-layout:fixed}.timetable th:first-child,.timetable td:first-child{width:140px;background:#f8fafc}.timetable td{height:92px;vertical-align:top;white-space:normal;padding:8px}.lesson{height:100%;padding:10px;border-radius:9px;border-left:3px solid #3b82f6;background:#eff6ff;color:#1e3a8a}.lesson strong{font-size:11px;display:block;margin-bottom:6px}.lesson span{font-size:10px;display:block;margin-top:4px}.schedule-error{padding:24px;color:#be123c}.modal-wide{width:min(720px,100%)}.class-search{max-width:320px;width:100%;padding:10px 12px;border:1px solid #dce3ed;border-radius:9px;outline:none}.class-search:focus{border-color:#60a5fa;box-shadow:0 0 0 3px #3b82f615}
 </style>
 </head>
 <body>
-
-<div class="sidebar">
-    <div class="sidebar-header"><div class="logo"><i class="fa-solid fa-graduation-cap"></i></div>NamDepTrai School</div>
-    <ul class="sidebar-menu">
-        <li class="active"><i class="fa-solid fa-user-group"></i> Sinh viên</li>
-          <li><i class="fa-solid fa-user-graduate"></i> Thời khóa Biểu</li>
-        <li><i class="fa-solid fa-user-graduate"></i> Lịch Học</li>
-        <li><i class="fa-solid fa-user-graduate"></i> Lớp học</li>
-    </ul>
-</div>
-
-<div class="main">
-    <div class="topbar"><i class="fa-solid fa-bars"></i> Quản lý đào tạo</div>
-    <div class="content">
-        <h1>Quản lý sinh viên</h1>
-        <div class="breadcrumb">Trang chủ / Sinh viên</div>
-
-        <div class="card">
-            <div class="card-header">
-                <h3>Danh sách sinh viên</h3>
-                <div class="search-box">
-                    <input type="text" id="searchInput" placeholder="Tìm theo mã / họ tên / email...">
-                    <button class="btn btn-primary" onclick="renderTable()"><i class="fa-solid fa-magnifying-glass"></i> Tìm kiếm</button>
-                    <button class="btn btn-success" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Thêm sinh viên</button>
-                </div>
-            </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Mã sinh viên</th>
-                        <th>Họ và tên</th>
-                        <th>Email</th>
-                        <th>Số điện thoại</th>
-                        <th>Lớp</th>
-                        <th>Hành động</th>
-                    </tr>
-                </thead>
-                <tbody id="tableBody"></tbody>
-            </table>
-        </div>
+<div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar(false)"></div>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-logo"><i class="fa-solid fa-graduation-cap"></i></div><div><strong>EduManage</strong><small>HỆ THỐNG QUẢN LÝ ĐÀO TẠO</small></div></div>
+  <div class="nav-label">QUẢN LÝ CHÍNH</div>
+  <ul class="nav">
+    <li><button class="active" data-page="students" onclick="showPage('students')"><i class="fa-solid fa-users"></i> Sinh viên</button></li>
+    <li><button data-page="classes" onclick="showPage('classes')"><i class="fa-solid fa-chalkboard-user"></i> Lớp học</button></li>
+    <li><button data-page="schedule" onclick="showPage('schedule')"><i class="fa-regular fa-calendar-days"></i> Lịch học</button></li>
+    <li><button data-page="timetable" onclick="showPage('timetable')"><i class="fa-solid fa-calendar-week"></i> Thời khóa biểu</button></li>
+  </ul>
+  <div class="nav-label" style="margin-top:18px">HỆ THỐNG</div>
+  <ul class="nav">
+    <li><button onclick="exportCSV()"><i class="fa-solid fa-file-export"></i> Xuất dữ liệu</button></li>
+    <li><button onclick="checkConnection(true)"><i class="fa-solid fa-plug"></i> Kiểm tra kết nối</button></li>
+  </ul>
+  <div class="side-bottom"><div class="connection"><span class="dot" id="sideDot"></span><span id="sideStatus">Đang kiểm tra API...</span></div>EduManage phiên bản 1.0<br>Giao diện quản lý sinh viên</div>
+</aside>
+<main class="main">
+  <header class="topbar"><div class="top-left"><button class="mobile-menu" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button><div><div class="top-title">Cổng quản trị đào tạo</div><div class="top-subtitle">Quản lý thông tin và hồ sơ sinh viên</div></div></div><div class="profile"><div class="avatar">AD</div><div class="profile-info"><strong>Quản trị viên</strong><small>Quản lý hệ thống</small></div></div></header>
+  <section class="content">
+  <div id="studentsPage" class="page-view">
+    <div class="page-head"><div><div class="eyebrow">TỔNG QUAN / SINH VIÊN</div><h1>Quản lý sinh viên</h1><p>Theo dõi, tìm kiếm và quản lý hồ sơ sinh viên trên một màn hình.</p></div><div><button class="btn btn-primary" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Thêm sinh viên mới</button></div></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-top"><span>Tổng sinh viên</span><span class="stat-icon ic-blue"><i class="fa-solid fa-users"></i></span></div><div class="stat-value" id="statTotal">—</div><div class="stat-note">Tổng hồ sơ trong hệ thống</div></div>
+      <div class="stat"><div class="stat-top"><span>Sinh viên nam</span><span class="stat-icon ic-green"><i class="fa-solid fa-person"></i></span></div><div class="stat-value" id="statMale">—</div><div class="stat-note">Theo thông tin giới tính</div></div>
+      <div class="stat"><div class="stat-top"><span>Sinh viên nữ</span><span class="stat-icon ic-purple"><i class="fa-solid fa-person-dress"></i></span></div><div class="stat-value" id="statFemale">—</div><div class="stat-note">Theo thông tin giới tính</div></div>
+      <div class="stat"><div class="stat-top"><span>Số lớp đang có</span><span class="stat-icon ic-orange"><i class="fa-solid fa-layer-group"></i></span></div><div class="stat-value" id="statClasses">—</div><div class="stat-note">Số lớp khác nhau trong dữ liệu</div></div>
     </div>
+    <section class="panel">
+      <div class="panel-head"><div class="panel-title"><h2>Danh sách sinh viên</h2><p>Thông tin được đồng bộ trực tiếp từ API Spring Boot</p></div><div class="toolbar"><div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchInput" type="search" placeholder="Tìm mã, tên, email, lớp..." oninput="applyFilters()"></div><select class="filter-select" id="classFilter" onchange="applyFilters()"><option value="">Tất cả lớp</option></select><button class="btn btn-light" onclick="loadData(true)" title="Tải lại dữ liệu"><i class="fa-solid fa-rotate-right"></i><span> Làm mới</span></button><button class="btn btn-light" onclick="exportCSV()" title="Xuất CSV"><i class="fa-solid fa-download"></i><span> Xuất</span></button></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Mã SV</th><th>Họ và tên</th><th>Số điện thoại</th><th>Lớp</th><th>Ngày sinh</th><th>Giới tính</th><th style="text-align:right">Thao tác</th></tr></thead><tbody id="tableBody"><tr><td colspan="7"><div class="loading"><div class="spinner"></div>Đang tải dữ liệu sinh viên...</div></td></tr></tbody></table></div>
+      <div class="panel-foot"><div id="tableSummary">Đang tải dữ liệu...</div><div class="pagination"><button class="page-btn" id="prevPage" onclick="changePage(-1)" disabled><i class="fa-solid fa-chevron-left"></i></button><span id="pageLabel">Trang 1</span><button class="page-btn" id="nextPage" onclick="changePage(1)" disabled><i class="fa-solid fa-chevron-right"></i></button></div></div>
+    </section>
+    <div class="footer">© <span id="year"></span> EduManage · Giao diện quản lý đào tạo · Dữ liệu được lưu qua API của bạn</div>
+  </div>
+  <section id="classesPage" class="page-view" hidden>
+    <div class="page-head"><div><div class="eyebrow">QUẢN LÝ ĐÀO TẠO</div><h1>Lớp học</h1><p>Tổng hợp lớp theo hồ sơ sinh viên đang được lưu trên hệ thống.</p></div><div><button class="btn btn-light" onclick="loadData(true)"><i class="fa-solid fa-rotate-right"></i> Đồng bộ danh sách</button></div></div>
+    <div class="stats"><div class="stat"><div class="stat-top"><span>Tổng số lớp</span><span class="stat-icon ic-blue"><i class="fa-solid fa-layer-group"></i></span></div><div class="stat-value" id="classTotal">0</div><div class="stat-note">Lớp có sinh viên trong hệ thống</div></div><div class="stat"><div class="stat-top"><span>Tổng sinh viên</span><span class="stat-icon ic-green"><i class="fa-solid fa-users"></i></span></div><div class="stat-value" id="classStudents">0</div><div class="stat-note">Tổng hồ sơ đang quản lý</div></div><div class="stat"><div class="stat-top"><span>Lớp đông nhất</span><span class="stat-icon ic-purple"><i class="fa-solid fa-chart-column"></i></span></div><div class="stat-value" id="largestClass">—</div><div class="stat-note" id="largestClassNote">Chưa có dữ liệu</div></div><div class="stat"><div class="stat-top"><span>Chưa xếp lớp</span><span class="stat-icon ic-orange"><i class="fa-solid fa-user-clock"></i></span></div><div class="stat-value" id="unassignedStudents">0</div><div class="stat-note">Hồ sơ chưa có thông tin lớp</div></div></div>
+    <div class="panel"><div class="panel-head"><div class="panel-title"><h2>Danh sách lớp</h2><p>Chọn một lớp để xem danh sách sinh viên tương ứng.</p></div><input id="classSearch" class="class-search" type="search" placeholder="Tìm tên lớp..." oninput="renderClasses()"></div><div class="panel-body" style="padding:20px"><div class="class-grid" id="classGrid"></div></div></div>
+  </section>
+  <section id="classDetailPage" class="page-view" hidden>
+    <div class="page-head"><div><button class="btn btn-light" onclick="showPage('classes')"><i class="fa-solid fa-arrow-left"></i> Danh sách lớp</button><div class="eyebrow" style="margin-top:16px">HỒ SƠ LỚP HỌC</div><h1 id="classDetailTitle">Chi tiết lớp</h1><p id="classDetailSubtitle">Danh sách sinh viên thuộc lớp.</p></div><div><button class="btn btn-primary" onclick="openAddStudentForClass()"><i class="fa-solid fa-user-plus"></i> Thêm sinh viên vào lớp</button></div></div>
+    <section class="panel"><div class="panel-head"><div class="panel-title"><h2>Danh sách sinh viên trong lớp</h2><p>Hồ sơ được lọc riêng theo lớp đang chọn.</p></div><div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="classDetailSearch" type="search" placeholder="Tìm mã hoặc tên sinh viên..." oninput="searchClassMembers()"></div></div><div class="table-wrap"><table><thead><tr><th>Mã SV</th><th>Họ và tên</th><th>Số điện thoại</th><th>Email</th><th>Ngày sinh</th><th>Thao tác</th></tr></thead><tbody id="classDetailBody"></tbody></table></div><div class="panel-foot"><div id="classDetailSummary">Đang tải danh sách lớp...</div><div class="pagination"><button class="page-btn" id="classDetailPrev" onclick="changeClassDetailPage(-1)" disabled><i class="fa-solid fa-chevron-left"></i></button><span id="classDetailPageLabel">Trang 1</span><button class="page-btn" id="classDetailNext" onclick="changeClassDetailPage(1)" disabled><i class="fa-solid fa-chevron-right"></i></button><button class="btn btn-light" onclick="loadData(true)"><i class="fa-solid fa-rotate-right"></i> Làm mới</button></div></div></section>
+  </section>
+  <section id="schedulePage" class="page-view" hidden>
+    <div class="page-head"><div><div class="eyebrow">KẾ HOẠCH GIẢNG DẠY</div><h1>Lịch học</h1><p>Quản lý môn học, lớp, giảng viên, phòng và khung giờ học.</p></div><div><button class="btn btn-primary" onclick="openScheduleModal()"><i class="fa-solid fa-plus"></i> Thêm lịch học</button></div></div>
+    <div class="stats"><div class="stat"><div class="stat-top"><span>Buổi học đã xếp</span><span class="stat-icon ic-blue"><i class="fa-solid fa-calendar-check"></i></span></div><div class="stat-value" id="scheduleTotal">0</div><div class="stat-note">Đang lưu trong cơ sở dữ liệu</div></div><div class="stat"><div class="stat-top"><span>Môn học</span><span class="stat-icon ic-green"><i class="fa-solid fa-book-open"></i></span></div><div class="stat-value" id="subjectTotal">0</div><div class="stat-note">Tên môn học khác nhau</div></div><div class="stat"><div class="stat-top"><span>Lớp có lịch</span><span class="stat-icon ic-purple"><i class="fa-solid fa-users-rectangle"></i></span></div><div class="stat-value" id="scheduledClassTotal">0</div><div class="stat-note">Lớp đã được xếp thời gian</div></div><div class="stat"><div class="stat-top"><span>Phòng học</span><span class="stat-icon ic-orange"><i class="fa-solid fa-door-open"></i></span></div><div class="stat-value" id="roomTotal">0</div><div class="stat-note">Phòng đang được sử dụng</div></div></div>
+    <section class="panel"><div class="panel-head"><div class="panel-title"><h2>Danh sách lịch học</h2><p>Lịch được kiểm tra trùng giờ theo lớp và phòng học.</p></div><div class="schedule-tools"><select class="filter-select" id="scheduleClassFilter" onchange="renderSchedules()"><option value="">Tất cả lớp</option></select></div></div><div class="table-wrap"><table class="schedule-table"><thead><tr><th>Môn học</th><th>Lớp</th><th>Thứ</th><th>Thời gian</th><th>Giảng viên</th><th>Phòng</th><th>Thao tác</th></tr></thead><tbody id="scheduleBody"><tr><td colspan="7"><div class="loading"><div class="spinner"></div>Đang tải lịch học...</div></td></tr></tbody></table></div></section>
+  </section>
+  <section id="timetablePage" class="page-view" hidden>
+    <div class="page-head"><div><div class="eyebrow">KẾ HOẠCH GIẢNG DẠY</div><h1>Thời khóa biểu tuần</h1><p>Tra cứu nhanh các buổi học theo thứ và lớp.</p></div><div class="schedule-tools"><select class="filter-select" id="timetableClassFilter" onchange="renderTimetable()"><option value="">Tất cả lớp</option></select><button class="btn btn-primary" onclick="openScheduleModal()"><i class="fa-solid fa-plus"></i> Xếp lịch</button></div></div>
+    <section class="panel"><div class="panel-head"><div class="panel-title"><h2>Thứ hai – Chủ nhật</h2><p>Khung giờ được hiển thị theo lịch đã lưu.</p></div><button class="btn btn-light" onclick="loadSchedules(true)"><i class="fa-solid fa-rotate-right"></i> Làm mới</button></div><div class="timetable-wrap"><table class="timetable"><thead><tr><th>Thứ</th><th>Thứ hai</th><th>Thứ ba</th><th>Thứ tư</th><th>Thứ năm</th><th>Thứ sáu</th><th>Thứ bảy</th><th>Chủ nhật</th></tr></thead><tbody id="timetableBody"></tbody></table></div></section>
+  </section>
+  </section>
+</main>
 </div>
 
-<!-- Modal thêm/sửa -->
-<div class="overlay" id="formOverlay">
-    <div class="modal">
-        <h3 id="formTitle">Thêm sinh viên</h3>
-        <input type="hidden" id="editId">
-        <label>Họ và tên</label>
-        <input type="text" id="fHoTen">
-        <label>Email</label>
-        <input type="text" id="fEmail">
-        <label>Số điện thoại</label>
-        <input type="text" id="fSoDienThoai">
-        <label>Lớp</label>
-        <input type="text" id="fLop">
-        <label>Ngày sinh</label>
-        <input type="date" id="fNgaySinh">
-        <label>Giới tính</label>
-        <select id="fGioiTinh">
-            <option value="Nam">Nam</option>
-            <option value="Nữ">Nữ</option>
-        </select>
-        <div class="modal-actions">
-            <button class="btn btn-secondary" onclick="closeModal('formOverlay')">Hủy</button>
-            <button class="btn btn-primary" onclick="saveStudent()">Lưu</button>
-        </div>
-    </div>
-</div>
-
-<!-- Modal xem chi tiết -->
-<div class="overlay" id="viewOverlay">
-    <div class="modal" id="viewContent"></div>
-</div>
-
+<div class="overlay" id="formOverlay" onclick="overlayClick(event,'formOverlay')"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+  <div class="modal-head"><div><h3 id="formTitle">Thêm sinh viên mới</h3><p>Nhập đầy đủ thông tin bên dưới để lưu hồ sơ.</p></div><button class="close-btn" onclick="closeModal('formOverlay')" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button></div>
+  <form id="studentForm" onsubmit="saveStudent(event)"><div class="modal-body"><div class="form-error" id="formError"></div><input type="hidden" id="editId"><div class="form-grid">
+    <div class="field"><label for="fHoTen">Họ và tên <span class="required">*</span></label><input id="fHoTen" maxlength="100" required placeholder="Ví dụ: Nguyễn Văn An"></div>
+    <div class="field"><label for="fEmail">Email <span class="required">*</span></label><input id="fEmail" type="email" maxlength="100" required placeholder="ten@email.com"><small>Email nên là duy nhất.</small></div>
+    <div class="field"><label for="fSoDienThoai">Số điện thoại <span class="required">*</span></label><input id="fSoDienThoai" type="tel" maxlength="20" required pattern="[0-9+() .-]{8,20}" placeholder="Ví dụ: 0901234567"></div>
+    <div class="field"><label for="fLop">Lớp <span class="required">*</span></label><input id="fLop" maxlength="50" required placeholder="Ví dụ: CNTT K24A"></div>
+    <div class="field"><label for="fNgaySinh">Ngày sinh</label><input id="fNgaySinh" type="date"></div>
+    <div class="field"><label for="fGioiTinh">Giới tính</label><select id="fGioiTinh"><option value="Nam">Nam</option><option value="Nữ">Nữ</option><option value="Khác">Khác</option></select></div>
+  </div></div><div class="modal-foot"><button type="button" class="btn btn-light" onclick="closeModal('formOverlay')">Hủy</button><button type="submit" class="btn btn-primary" id="saveBtn"><i class="fa-solid fa-floppy-disk"></i> Lưu hồ sơ</button></div></form>
+</section></div>
+<div class="overlay" id="viewOverlay" onclick="overlayClick(event,'viewOverlay')"><section class="modal" role="dialog" aria-modal="true"><div class="modal-head"><div><h3>Chi tiết sinh viên</h3><p>Thông tin hồ sơ được lưu trong hệ thống</p></div><button class="close-btn" onclick="closeModal('viewOverlay')"><i class="fa-solid fa-xmark"></i></button></div><div class="modal-body" id="viewContent"></div><div class="modal-foot"><button class="btn btn-light" onclick="closeModal('viewOverlay')">Đóng</button></div></section></div>
+<div class="overlay" id="scheduleOverlay" onclick="overlayClick(event,'scheduleOverlay')"><section class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="scheduleFormTitle"><div class="modal-head"><div><h3 id="scheduleFormTitle">Thêm lịch học</h3><p>Lịch sẽ được lưu vào cơ sở dữ liệu của hệ thống.</p></div><button class="close-btn" onclick="closeModal('scheduleOverlay')" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button></div><form id="scheduleForm" onsubmit="saveSchedule(event)"><div class="modal-body"><div class="form-error" id="scheduleError"></div><input type="hidden" id="scheduleEditId"><div class="form-grid"><div class="field"><label for="scheduleSubject">Tên môn học <span class="required">*</span></label><input id="scheduleSubject" maxlength="120" required placeholder="Ví dụ: Cơ sở dữ liệu"></div><div class="field"><label for="scheduleClass">Lớp <span class="required">*</span></label><input id="scheduleClass" maxlength="50" list="classOptions" required placeholder="Ví dụ: CNTT K24A"><datalist id="classOptions"></datalist></div><div class="field"><label for="scheduleDay">Thứ trong tuần <span class="required">*</span></label><select id="scheduleDay" required><option value="1">Thứ hai</option><option value="2">Thứ ba</option><option value="3">Thứ tư</option><option value="4">Thứ năm</option><option value="5">Thứ sáu</option><option value="6">Thứ bảy</option><option value="7">Chủ nhật</option></select></div><div class="field"><label for="scheduleTeacher">Giảng viên</label><input id="scheduleTeacher" maxlength="100" placeholder="Họ tên giảng viên"></div><div class="field"><label for="scheduleStart">Giờ bắt đầu <span class="required">*</span></label><input id="scheduleStart" type="time" required></div><div class="field"><label for="scheduleEnd">Giờ kết thúc <span class="required">*</span></label><input id="scheduleEnd" type="time" required></div><div class="field"><label for="scheduleRoom">Phòng học</label><input id="scheduleRoom" maxlength="80" placeholder="Ví dụ: B203"></div></div></div><div class="modal-foot"><button type="button" class="btn btn-light" onclick="closeModal('scheduleOverlay')">Hủy</button><button type="submit" class="btn btn-primary" id="saveScheduleBtn"><i class="fa-solid fa-floppy-disk"></i> Lưu lịch học</button></div></form></section></div>
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 <script>
-const API = '/sinhvien';
+/*
+ * API Spring Boot mặc định của dự án:
+ * GET    /api/sinhvien
+ * GET    /api/sinhvien/{id}
+ * POST   /api/sinhvien
+ * PUT    /api/sinhvien/{id}
+ * DELETE /api/sinhvien/{id}
+ * CRUD   /api/lichhoc
+ *
+ * Nếu HTML được mở bằng file://, trình duyệt không thể gọi đường dẫn tương đối.
+ * Khuyến nghị đặt file trong src/main/resources/static/index.html và mở qua
+ * http://localhost:8080/ để giao diện dùng cùng host với API.
+ */
+const API = '/api/sinhvien';
+const SCHEDULE_API = '/api/lichhoc';
+const PAGE_SIZE = 8;
 let students = [];
+let filteredStudents = [];
+let schedules = [];
+let currentPage = 1;
+let classDetailCurrentPage = 1;
+let selectedClassName = '';
+let isLoading = false;
+let isLoadingSchedules = false;
+let studentLoadError = '';
+let scheduleLoadError = '';
+const connectionStatus = {students:false,schedules:false};
+const $ = id => document.getElementById(id);
 
-async function loadData() {
-    const res = await fetch(API);
-    students = await res.json();
-    renderTable();
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
-
-function maSVCode(id) {
-    return 'SV' + String(id).padStart(3, '0');
+function unwrapList(payload) {
+  if (Array.isArray(payload)) return payload;
+  if (payload && Array.isArray(payload.data)) return payload.data;
+  if (payload && Array.isArray(payload.content)) return payload.content;
+  return null;
 }
-
+function messageFrom(payload, fallback) {
+  return payload && typeof payload.message === 'string' ? payload.message : fallback;
+}
+function studentId(sv) { return sv.maSV ?? sv.id ?? sv.idSinhVien; }
+function codeFor(id) { return 'SV' + String(id ?? '').padStart(3,'0'); }
+function initials(name) {
+  const words = String(name || 'SV').trim().split(/\s+/);
+  return (words.length > 1 ? words[words.length-2][0] + words[words.length-1][0] : words[0].slice(0,2)).toUpperCase();
+}
+function formatDate(date) {
+  if (!date) return '—';
+  const s = String(date).slice(0,10);
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : escapeHTML(s);
+}
+function toast(title, message, type='success') {
+  const el = document.createElement('div');
+  const icon = type === 'error' ? 'circle-exclamation' : type === 'info' ? 'circle-info' : 'circle-check';
+  el.className = `toast ${type}`;
+  el.innerHTML = `<i class="fa-solid fa-${icon}"></i><div><strong>${escapeHTML(title)}</strong><p>${escapeHTML(message)}</p></div>`;
+  $('toastWrap').appendChild(el);
+  setTimeout(() => el.remove(), 4200);
+}
+async function request(url, options={}) {
+  let response;
+  try {
+    response = await fetch(url, {headers:{'Content-Type':'application/json', ...(options.headers||{})}, ...options});
+  } catch (e) {
+    throw new Error('Không kết nối được API. Hãy chạy Spring Boot và mở trang tại http://localhost:8080/.');
+  }
+  const raw = await response.text();
+  let payload = null;
+  if (raw) { try { payload = JSON.parse(raw); } catch { payload = raw; } }
+  if (!response.ok) {
+    const msg = payload && typeof payload === 'object' ? (payload.message || payload.error || payload.detail) : '';
+    throw new Error(msg || `API trả về lỗi HTTP ${response.status}. Kiểm tra Console của Spring Boot.`);
+  }
+  return payload;
+}
+async function loadData(showNotice=false) {
+  if (isLoading) return;
+  isLoading = true;
+  $('tableBody').innerHTML = `<tr><td colspan="7"><div class="loading"><div class="spinner"></div>Đang đồng bộ dữ liệu...</div></td></tr>`;
+  try {
+    const payload = await request(API, {method:'GET'});
+    const list = unwrapList(payload);
+    if (!list) throw new Error('API đã phản hồi nhưng dữ liệu không phải danh sách. Hãy kiểm tra định dạng GET /api/sinhvien.');
+    students = list;
+    studentLoadError = '';
+    students.sort((a,b) => Number(studentId(b)||0) - Number(studentId(a)||0));
+    updateStats();
+    updateClassFilter();
+    updateClassOptions();
+    applyFilters();
+    renderClasses();
+    renderClassDetail();
+    setConnection(true, 'students');
+    if (showNotice) toast('Đã làm mới', 'Danh sách sinh viên đã được tải lại.');
+  } catch (err) {
+    studentLoadError = err.message;
+    $('tableBody').innerHTML = `<tr><td colspan="7"><div class="empty-state"><i class="fa-solid fa-plug-circle-xmark"></i><strong>Không tải được dữ liệu</strong><span>${escapeHTML(err.message)}</span><p style="margin-top:12px"><button class="btn btn-primary" onclick="loadData(true)">Thử lại</button></p></div></td></tr>`;
+    $('tableSummary').textContent = 'Chưa kết nối được dữ liệu';
+    renderClasses();
+    renderClassDetail();
+    setConnection(false, 'students');
+    if (showNotice) toast('Lỗi kết nối API', err.message, 'error');
+  } finally { isLoading = false; }
+}
+function setConnection(ok, service) {
+  connectionStatus[service] = ok;
+  const connected = connectionStatus.students && connectionStatus.schedules;
+  $('sideDot').classList.toggle('online', connected);
+  $('sideStatus').textContent = connected ? 'API đã kết nối' : 'API chưa kết nối đầy đủ';
+}
+async function checkConnection(showToast=false) {
+  try {
+    const [studentsPayload, schedulesPayload] = await Promise.all([
+      request(API, {method:'GET'}), request(SCHEDULE_API, {method:'GET'})
+    ]);
+    if (!unwrapList(studentsPayload) || !unwrapScheduleList(schedulesPayload)) {
+      throw new Error('Một trong các API trả về dữ liệu không đúng định dạng.');
+    }
+    setConnection(true, 'students');
+    setConnection(true, 'schedules');
+    if(showToast) toast('Kết nối thành công','API sinh viên và lịch học đều đang phản hồi.');
+  } catch(e) {
+    setConnection(false, 'students');
+    setConnection(false, 'schedules');
+    if(showToast) toast('Chưa kết nối đầy đủ',e.message,'error');
+  }
+}
+function updateStats() {
+  $('statTotal').textContent = students.length.toLocaleString('vi-VN');
+  $('statMale').textContent = students.filter(s => String(s.gioiTinh||'').toLowerCase()==='nam').length.toLocaleString('vi-VN');
+  $('statFemale').textContent = students.filter(s => String(s.gioiTinh||'').toLowerCase()==='nữ' || String(s.gioiTinh||'').toLowerCase()==='nu').length.toLocaleString('vi-VN');
+  $('statClasses').textContent = new Set(students.map(s=>(s.lop||'').trim()).filter(Boolean)).size.toLocaleString('vi-VN');
+}
+function classesFromStudents() {
+  const counts = new Map();
+  students.forEach(student => {
+    const name = String(student.lop || '').trim();
+    if (name) counts.set(name, (counts.get(name) || 0) + 1);
+  });
+  return [...counts.entries()].sort((a,b) => a[0].localeCompare(b[0], 'vi'));
+}
+function updateClassOptions() {
+  const options = classesFromStudents().map(([name]) => `<option value="${escapeHTML(name)}"></option>`).join('');
+  $('classOptions').innerHTML = options;
+  const availableClasses = [...new Set([
+    ...classesFromStudents().map(([name]) => name),
+    ...schedules.map(item => String(item.lop || '').trim()).filter(Boolean)
+  ])].sort((a,b) => a.localeCompare(b, 'vi'));
+  const selects = [$('scheduleClassFilter'), $('timetableClassFilter')];
+  selects.forEach(select => {
+    const previous = select.value;
+    select.innerHTML = '<option value="">Tất cả lớp</option>' +
+      availableClasses.map(name => `<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`).join('');
+    if (availableClasses.includes(previous)) select.value = previous;
+  });
+}
+function renderClasses() {
+  if (studentLoadError && !students.length) {
+    $('classTotal').textContent = '—';
+    $('classStudents').textContent = '—';
+    $('unassignedStudents').textContent = '—';
+    $('largestClass').textContent = '—';
+    $('largestClassNote').textContent = 'Không tải được dữ liệu';
+    $('classGrid').innerHTML = `<div class="empty-state"><i class="fa-solid fa-plug-circle-xmark"></i><strong>Không tải được danh sách lớp</strong><span>${escapeHTML(studentLoadError)}</span></div>`;
+    return;
+  }
+  const classes = classesFromStudents();
+  const unassigned = students.filter(student => !String(student.lop || '').trim()).length;
+  $('classTotal').textContent = classes.length.toLocaleString('vi-VN');
+  $('classStudents').textContent = students.length.toLocaleString('vi-VN');
+  $('unassignedStudents').textContent = unassigned.toLocaleString('vi-VN');
+  const largest = classes.reduce((best, item) => item[1] > (best ? best[1] : 0) ? item : best, null);
+  $('largestClass').textContent = largest ? largest[0] : '—';
+  $('largestClassNote').textContent = largest ? `${largest[1]} sinh viên` : 'Chưa có dữ liệu';
+  const query = $('classSearch').value.trim().toLocaleLowerCase('vi');
+  const visible = classes.filter(([name]) => name.toLocaleLowerCase('vi').includes(query));
+  $('classGrid').innerHTML = visible.length ? visible.map(([name, count]) =>
+    `<article class="class-card"><div class="class-card-top"><div><h2>${escapeHTML(name)}</h2><p>Lớp hành chính</p></div><div class="class-count">${count}</div></div><div class="class-card-foot"><span>${count === 1 ? '1 sinh viên' : `${count} sinh viên`}</span><button class="btn btn-light" data-class="${escapeHTML(name)}" onclick="showClassDetail(this.dataset.class)">Xem danh sách <i class="fa-solid fa-arrow-right"></i></button></div></article>`
+  ).join('') : `<div class="empty-state"><i class="fa-solid fa-folder-open"></i><strong>Chưa có lớp phù hợp</strong><span>Thêm sinh viên có thông tin lớp hoặc thay đổi từ khóa tìm kiếm.</span></div>`;
+}
+function renderClassDetail() {
+  if (!selectedClassName) return;
+  $('classDetailTitle').textContent = selectedClassName;
+  if (studentLoadError && !students.length) {
+    $('classDetailSubtitle').textContent = 'Không thể tải dữ liệu lớp.';
+    $('classDetailBody').innerHTML = `<tr><td colspan="6"><div class="empty-state"><i class="fa-solid fa-plug-circle-xmark"></i><strong>Không tải được danh sách sinh viên</strong><span>${escapeHTML(studentLoadError)}</span></div></td></tr>`;
+    $('classDetailSummary').textContent = 'Chưa kết nối được dữ liệu';
+    $('classDetailPrev').disabled = true;
+    $('classDetailNext').disabled = true;
+    $('classDetailPageLabel').textContent = 'Trang 1';
+    return;
+  }
+  const classKey = selectedClassName.trim().toLocaleLowerCase('vi');
+  const members = students.filter(student =>
+    String(student.lop || '').trim().toLocaleLowerCase('vi') === classKey
+  );
+  const query = $('classDetailSearch').value.trim().toLocaleLowerCase('vi');
+  const filtered = members.filter(student => {
+    const id = String(studentId(student) ?? '');
+    return [codeFor(id), id, student.hoTen, student.email, student.soDienThoai]
+      .join(' ').toLocaleLowerCase('vi').includes(query);
+  });
+  const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  classDetailCurrentPage = Math.min(classDetailCurrentPage, pages);
+  const start = (classDetailCurrentPage - 1) * PAGE_SIZE;
+  const pageItems = filtered.slice(start, start + PAGE_SIZE);
+  $('classDetailSubtitle').textContent = `${members.length.toLocaleString('vi-VN')} sinh viên thuộc lớp này.`;
+  $('classDetailBody').innerHTML = pageItems.length ? pageItems.map(student => {
+    const id = studentId(student);
+    const safeId = escapeHTML(id);
+    return `<tr><td><span class="id-pill">${escapeHTML(codeFor(id))}</span></td><td><div class="student-cell"><div class="student-avatar">${escapeHTML(initials(student.hoTen))}</div><div class="student-name">${escapeHTML(student.hoTen || 'Chưa cập nhật')}</div></div></td><td>${escapeHTML(student.soDienThoai || '—')}</td><td>${escapeHTML(student.email || '—')}</td><td>${formatDate(student.ngaySinh)}</td><td><div class="action-group"><button class="icon-btn" title="Xem chi tiết" data-id="${safeId}" onclick="viewStudent(this.dataset.id)"><i class="fa-regular fa-eye"></i></button><button class="icon-btn" title="Chỉnh sửa" data-id="${safeId}" onclick="openEditModal(this.dataset.id)"><i class="fa-solid fa-pen"></i></button><button class="icon-btn del" title="Xóa sinh viên" data-id="${safeId}" onclick="deleteStudent(this.dataset.id)"><i class="fa-regular fa-trash-can"></i></button></div></td></tr>`;
+  }).join('') : `<tr><td colspan="6"><div class="empty-state"><i class="fa-solid fa-folder-open"></i><strong>${members.length ? 'Không tìm thấy sinh viên phù hợp' : 'Lớp chưa có sinh viên'}</strong><span>${members.length ? 'Thử thay đổi từ khóa tìm kiếm.' : 'Thêm sinh viên vào lớp này để bắt đầu.'}</span></div></td></tr>`;
+  $('classDetailSummary').textContent = filtered.length
+    ? `Hiển thị ${start + 1}–${Math.min(start + PAGE_SIZE, filtered.length)} trong ${filtered.length} sinh viên${filtered.length !== members.length ? ` (lọc từ ${members.length})` : ''}`
+    : 'Không có bản ghi phù hợp';
+  $('classDetailPageLabel').textContent = `Trang ${classDetailCurrentPage} / ${pages}`;
+  $('classDetailPrev').disabled = classDetailCurrentPage <= 1;
+  $('classDetailNext').disabled = classDetailCurrentPage >= pages;
+}
+function searchClassMembers() {
+  classDetailCurrentPage = 1;
+  renderClassDetail();
+}
+function changeClassDetailPage(delta) {
+  classDetailCurrentPage += delta;
+  renderClassDetail();
+}
+function updateClassFilter() {
+  const select = $('classFilter'), previous = select.value;
+  const classes = [...new Set(students.map(s=>(s.lop||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
+  select.innerHTML = '<option value="">Tất cả lớp</option>' + classes.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+  if(classes.includes(previous)) select.value = previous;
+}
+function applyFilters() {
+  const q = $('searchInput').value.trim().toLocaleLowerCase('vi');
+  const cls = $('classFilter').value;
+  filteredStudents = students.filter(sv => {
+    const id = String(studentId(sv) ?? '');
+    const text = [codeFor(id), id, sv.hoTen, sv.email, sv.soDienThoai, sv.lop].join(' ').toLocaleLowerCase('vi');
+    return (!q || text.includes(q)) && (!cls || String(sv.lop || '').trim().toLocaleLowerCase('vi') === cls.trim().toLocaleLowerCase('vi'));
+  });
+  currentPage = 1;
+  renderTable();
+}
 function renderTable() {
-    const keyword = document.getElementById('searchInput').value.toLowerCase();
-    const tbody = document.getElementById('tableBody');
-    tbody.innerHTML = '';
-
-    const filtered = students.filter(sv =>
-        maSVCode(sv.maSV).toLowerCase().includes(keyword) ||
-        (sv.hoTen || '').toLowerCase().includes(keyword) ||
-        (sv.email || '').toLowerCase().includes(keyword)
-    );
-
-    if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="empty">Không có dữ liệu</td></tr>';
-        return;
-    }
-
-    filtered.forEach(sv => {
-        tbody.innerHTML += `
-            <tr>
-                <td>${maSVCode(sv.maSV)}</td>
-                <td>${sv.hoTen || ''}</td>
-                <td>${sv.email || ''}</td>
-                <td>${sv.soDienThoai || ''}</td>
-                <td>${sv.lop || ''}</td>
-                <td>
-                    <div class="action-icons">
-                        <button class="icon-btn" onclick="viewStudent(${sv.maSV})"><i class="fa-solid fa-eye"></i></button>
-                        <button class="icon-btn" onclick="openEditModal(${sv.maSV})"><i class="fa-solid fa-pen"></i></button>
-                        <button class="icon-btn danger" onclick="deleteStudent(${sv.maSV})"><i class="fa-solid fa-trash"></i></button>
-                    </div>
-                </td>
-            </tr>`;
-    });
+  const tbody = $('tableBody');
+  const total = filteredStudents.length;
+  const pages = Math.max(1,Math.ceil(total/PAGE_SIZE));
+  currentPage = Math.min(currentPage,pages);
+  const start = (currentPage-1)*PAGE_SIZE;
+  const pageItems = filteredStudents.slice(start,start+PAGE_SIZE);
+  if(!total) {
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><i class="fa-solid fa-folder-open"></i><strong>Không tìm thấy sinh viên</strong><span>Thử thay đổi từ khóa hoặc bộ lọc của bạn.</span></div></td></tr>`;
+  } else {
+    tbody.innerHTML = pageItems.map(sv => {
+      const id = studentId(sv);
+      return `<tr>
+        <td><span class="id-pill">${escapeHTML(codeFor(id))}</span></td>
+        <td><div class="student-cell"><div class="student-avatar">${escapeHTML(initials(sv.hoTen))}</div><div><div class="student-name">${escapeHTML(sv.hoTen || 'Chưa cập nhật')}</div><div class="student-email">${escapeHTML(sv.email || 'Chưa có email')}</div></div></div></td>
+        <td>${escapeHTML(sv.soDienThoai || '—')}</td><td>${sv.lop ? `<span class="class-pill">${escapeHTML(sv.lop)}</span>` : '—'}</td>
+        <td>${formatDate(sv.ngaySinh)}</td><td>${escapeHTML(sv.gioiTinh || '—')}</td>
+        <td><div class="action-group" style="justify-content:flex-end"><button class="icon-btn" title="Xem chi tiết" onclick="viewStudent(${JSON.stringify(id)})"><i class="fa-regular fa-eye"></i></button><button class="icon-btn" title="Chỉnh sửa" onclick="openEditModal(${JSON.stringify(id)})"><i class="fa-solid fa-pen"></i></button><button class="icon-btn del" title="Xóa sinh viên" onclick="deleteStudent(${JSON.stringify(id)})"><i class="fa-regular fa-trash-can"></i></button></div></td>
+      </tr>`;
+    }).join('');
+  }
+  $('tableSummary').textContent = total ? `Hiển thị ${start+1}–${Math.min(start+PAGE_SIZE,total)} trong ${total} sinh viên${total!==students.length?' (đã lọc)':''}` : 'Không có bản ghi phù hợp';
+  $('pageLabel').textContent = `Trang ${currentPage} / ${pages}`;
+  $('prevPage').disabled = currentPage<=1;
+  $('nextPage').disabled = currentPage>=pages;
+  $('prevPage').classList.toggle('active',false); $('nextPage').classList.toggle('active',false);
 }
-
-function openAddModal() {
-    document.getElementById('formTitle').innerText = 'Thêm sinh viên';
-    document.getElementById('editId').value = '';
-    document.getElementById('fHoTen').value = '';
-    document.getElementById('fEmail').value = '';
-    document.getElementById('fSoDienThoai').value = '';
-    document.getElementById('fLop').value = '';
-    document.getElementById('fNgaySinh').value = '';
-    document.getElementById('fGioiTinh').value = 'Nam';
-    document.getElementById('formOverlay').classList.add('show');
+function changePage(delta) { currentPage += delta; renderTable(); }
+function openAddModal(defaultClass='') {
+  $('studentForm').reset(); $('editId').value=''; $('formTitle').textContent='Thêm sinh viên mới'; $('formError').style.display='none'; $('saveBtn').innerHTML='<i class="fa-solid fa-floppy-disk"></i> Lưu hồ sơ'; $('fLop').value=defaultClass; $('formOverlay').classList.add('show'); $('fHoTen').focus();
 }
-
+function openAddStudentForClass() { openAddModal(selectedClassName); }
 function openEditModal(id) {
-    const sv = students.find(s => s.maSV === id);
-    if (!sv) return;
-    document.getElementById('formTitle').innerText = 'Sửa thông tin sinh viên';
-    document.getElementById('editId').value = sv.maSV;
-    document.getElementById('fHoTen').value = sv.hoTen || '';
-    document.getElementById('fEmail').value = sv.email || '';
-    document.getElementById('fSoDienThoai').value = sv.soDienThoai || '';
-    document.getElementById('fLop').value = sv.lop || '';
-    document.getElementById('fNgaySinh').value = sv.ngaySinh || '';
-    document.getElementById('fGioiTinh').value = sv.gioiTinh || 'Nam';
-    document.getElementById('formOverlay').classList.add('show');
+  const sv=students.find(s=>String(studentId(s))===String(id));
+  if(!sv) return toast('Không tìm thấy','Hãy tải lại danh sách rồi thử lại.','error');
+  $('studentForm').reset(); $('editId').value=id; $('formTitle').textContent='Chỉnh sửa hồ sơ sinh viên'; $('formError').style.display='none';
+  $('fHoTen').value=sv.hoTen||''; $('fEmail').value=sv.email||''; $('fSoDienThoai').value=sv.soDienThoai||''; $('fLop').value=sv.lop||''; $('fNgaySinh').value=sv.ngaySinh?String(sv.ngaySinh).slice(0,10):''; $('fGioiTinh').value=sv.gioiTinh||'Nam'; $('saveBtn').innerHTML='<i class="fa-solid fa-floppy-disk"></i> Lưu thay đổi'; $('formOverlay').classList.add('show');
 }
-
-function viewStudent(id) {
-    const sv = students.find(s => s.maSV === id);
-    if (!sv) return;
-    document.getElementById('viewContent').innerHTML = `
-        <h3>Thông tin sinh viên</h3>
-        <p style="margin-top:14px"><b>Mã SV:</b> ${maSVCode(sv.maSV)}</p>
-        <p style="margin-top:8px"><b>Họ tên:</b> ${sv.hoTen || ''}</p>
-        <p style="margin-top:8px"><b>Email:</b> ${sv.email || ''}</p>
-        <p style="margin-top:8px"><b>SĐT:</b> ${sv.soDienThoai || ''}</p>
-        <p style="margin-top:8px"><b>Lớp:</b> ${sv.lop || ''}</p>
-        <p style="margin-top:8px"><b>Ngày sinh:</b> ${sv.ngaySinh || ''}</p>
-        <p style="margin-top:8px"><b>Giới tính:</b> ${sv.gioiTinh || ''}</p>
-        <div class="modal-actions"><button class="btn btn-secondary" onclick="closeModal('viewOverlay')">Đóng</button></div>
-    `;
-    document.getElementById('viewOverlay').classList.add('show');
-}
-
-async function saveStudent() {
-    const id = document.getElementById('editId').value;
-    const data = {
-        hoTen: document.getElementById('fHoTen').value,
-        email: document.getElementById('fEmail').value,
-        soDienThoai: document.getElementById('fSoDienThoai').value,
-        lop: document.getElementById('fLop').value,
-        ngaySinh: document.getElementById('fNgaySinh').value,
-        gioiTinh: document.getElementById('fGioiTinh').value
-    };
-
-    if (id) {
-        await fetch(`${API}/${id}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
-        });
-    } else {
-        await fetch(API, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
-        });
-    }
+async function saveStudent(event) {
+  event.preventDefault();
+  const id=$('editId').value;
+  const data={hoTen:$('fHoTen').value.trim(),email:$('fEmail').value.trim(),soDienThoai:$('fSoDienThoai').value.trim(),lop:$('fLop').value.trim(),ngaySinh:$('fNgaySinh').value||null,gioiTinh:$('fGioiTinh').value};
+  const error=$('formError'); error.style.display='none';
+  if(!data.hoTen||!data.email||!data.soDienThoai||!data.lop){error.textContent='Vui lòng nhập đủ họ tên, email, số điện thoại và lớp.';error.style.display='block';return;}
+  const button=$('saveBtn'); button.disabled=true; button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Đang lưu...';
+  try {
+    const payload=await request(id?`${API}/${encodeURIComponent(id)}`:API,{method:id?'PUT':'POST',body:JSON.stringify(data)});
     closeModal('formOverlay');
-    loadData();
+    toast(id?'Cập nhật thành công':'Thêm sinh viên thành công',messageFrom(payload,id?'Thông tin sinh viên đã được cập nhật.':'Sinh viên mới đã được thêm vào hệ thống.'));
+    await loadData(false);
+  } catch(err) {
+    error.textContent=err.message; error.style.display='block';
+  } finally {button.disabled=false;button.innerHTML=id?'<i class="fa-solid fa-floppy-disk"></i> Lưu thay đổi':'<i class="fa-solid fa-floppy-disk"></i> Lưu hồ sơ';}
 }
-
+function viewStudent(id) {
+  const sv=students.find(s=>String(studentId(s))===String(id));
+  if(!sv)return;
+  const fields=[['Mã sinh viên',codeFor(studentId(sv))],['Họ và tên',sv.hoTen],['Email',sv.email],['Số điện thoại',sv.soDienThoai],['Lớp',sv.lop],['Ngày sinh',formatDate(sv.ngaySinh)],['Giới tính',sv.gioiTinh]];
+  $('viewContent').innerHTML=`<div style="display:flex;align-items:center;gap:13px;margin-bottom:20px"><div class="student-avatar" style="width:52px;height:52px;font-size:16px;border-radius:14px">${escapeHTML(initials(sv.hoTen))}</div><div><strong style="font-size:17px">${escapeHTML(sv.hoTen||'Chưa cập nhật')}</strong><div style="color:#94a3b8;font-size:11px;margin-top:5px">${escapeHTML(codeFor(studentId(sv)))}</div></div></div><div class="detail-grid">${fields.map(([label,value])=>`<div class="detail-item"><span>${escapeHTML(label)}</span><strong>${escapeHTML(value||'Chưa cập nhật')}</strong></div>`).join('')}</div>`;
+  $('viewOverlay').classList.add('show');
+}
 async function deleteStudent(id) {
-    if (!confirm('Bạn chắc chắn muốn xóa sinh viên này?')) return;
-    await fetch(`${API}/${id}`, { method: 'DELETE' });
-    loadData();
+  const sv=students.find(s=>String(studentId(s))===String(id));
+  if(!confirm(`Bạn có chắc muốn xóa hồ sơ ${sv?.hoTen||codeFor(id)}? Thao tác này sẽ xóa dữ liệu qua API.`))return;
+  try {
+    const payload=await request(`${API}/${encodeURIComponent(id)}`,{method:'DELETE'});
+    toast('Đã xóa sinh viên',messageFrom(payload,`Đã xóa hồ sơ ${codeFor(id)}.`));
+    await loadData(false);
+  } catch(err) {toast('Không thể xóa sinh viên',err.message,'error');}
 }
-
-function closeModal(id) {
-    document.getElementById(id).classList.remove('show');
+function closeModal(id){$(id).classList.remove('show');}
+function overlayClick(event,id){if(event.target.id===id)closeModal(id);}
+function toggleSidebar(force){const open=typeof force==='boolean'?force:!$('sidebar').classList.contains('open');$('sidebar').classList.toggle('open',open);$('mobileOverlay').classList.toggle('show',open);}
+function showPage(name) {
+  const pages = {students:['studentsPage','Quản lý thông tin và hồ sơ sinh viên'],classes:['classesPage','Danh sách lớp và sĩ số sinh viên'],classDetail:['classDetailPage','Danh sách sinh viên thuộc lớp'],schedule:['schedulePage','Quản lý lịch học theo lớp'],timetable:['timetablePage','Thời khóa biểu học tập trong tuần']};
+  if (!pages[name]) return;
+  Object.keys(pages).forEach(key => { $(pages[key][0]).hidden = key !== name; });
+  const activePage = name === 'classDetail' ? 'classes' : name;
+  document.querySelectorAll('.nav button[data-page]').forEach(button => button.classList.toggle('active', button.dataset.page === activePage));
+  document.querySelector('.top-subtitle').textContent = pages[name][1];
+  if (name === 'classes') renderClasses();
+  if (name === 'classDetail') renderClassDetail();
+  if (name === 'schedule' || name === 'timetable') {
+    updateClassOptions();
+    renderSchedules();
+    renderTimetable();
+  }
+  toggleSidebar(false);
 }
-
-loadData();
+function showClassDetail(className) {
+  const normalizedName = String(className || '').trim().toLocaleLowerCase('vi');
+  const classEntry = classesFromStudents().find(([name]) =>
+    name.trim().toLocaleLowerCase('vi') === normalizedName
+  );
+  if (!classEntry) {
+    toast('Không tìm thấy lớp','Hãy đồng bộ danh sách lớp rồi thử lại.','error');
+    return;
+  }
+  selectedClassName = classEntry[0];
+  classDetailCurrentPage = 1;
+  $('classDetailSearch').value = '';
+  showPage('classDetail');
+}
+const DAY_NAMES = ['','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy','Chủ nhật'];
+function unwrapScheduleList(payload) {
+  return unwrapList(payload);
+}
+async function loadSchedules(showNotice=false) {
+  if (isLoadingSchedules) return;
+  isLoadingSchedules = true;
+  $('scheduleBody').innerHTML = '<tr><td colspan="7"><div class="loading"><div class="spinner"></div>Đang đồng bộ lịch học...</div></td></tr>';
+  try {
+    const payload = await request(SCHEDULE_API, {method:'GET'});
+    const list = unwrapScheduleList(payload);
+    if (!list) throw new Error('Dữ liệu lịch học không đúng định dạng API.');
+    schedules = list.sort((a,b) => Number(a.thu) - Number(b.thu) || String(a.gioBatDau).localeCompare(String(b.gioBatDau)));
+    scheduleLoadError = '';
+    updateClassOptions();
+    renderSchedules();
+    renderTimetable();
+    updateScheduleStats();
+    setConnection(true, 'schedules');
+    if (showNotice) toast('Đã làm mới','Lịch học đã được tải lại.');
+  } catch (error) {
+    scheduleLoadError = error.message;
+    renderSchedules();
+    renderTimetable();
+    setConnection(false, 'schedules');
+    if (showNotice) toast('Không tải được lịch học',error.message,'error');
+  } finally {
+    isLoadingSchedules = false;
+  }
+}
+function updateScheduleStats() {
+  $('scheduleTotal').textContent = schedules.length.toLocaleString('vi-VN');
+  $('subjectTotal').textContent = new Set(schedules.map(item => String(item.tenMonHoc || '').trim()).filter(Boolean)).size.toLocaleString('vi-VN');
+  $('scheduledClassTotal').textContent = new Set(schedules.map(item => String(item.lop || '').trim()).filter(Boolean)).size.toLocaleString('vi-VN');
+  $('roomTotal').textContent = new Set(schedules.map(item => String(item.phongHoc || '').trim()).filter(Boolean)).size.toLocaleString('vi-VN');
+}
+function scheduleId(item) { return item.maLich ?? item.id; }
+function renderSchedules() {
+  if (!$('scheduleBody')) return;
+  if (scheduleLoadError) {
+    $('scheduleBody').innerHTML = `<tr><td colspan="7"><div class="schedule-error">${escapeHTML(scheduleLoadError)}</div></td></tr>`;
+    return;
+  }
+  const selectedClass = $('scheduleClassFilter').value;
+  const visible = schedules.filter(item => !selectedClass || item.lop === selectedClass);
+  $('scheduleBody').innerHTML = visible.length ? visible.map(item =>
+    `<tr><td><strong>${escapeHTML(item.tenMonHoc || 'Chưa cập nhật')}</strong></td><td><span class="class-pill">${escapeHTML(item.lop || '—')}</span></td><td><span class="day-badge">${escapeHTML(DAY_NAMES[Number(item.thu)] || '—')}</span></td><td>${escapeHTML(item.gioBatDau || '—')} – ${escapeHTML(item.gioKetThuc || '—')}</td><td>${escapeHTML(item.giangVien || '—')}</td><td>${escapeHTML(item.phongHoc || '—')}</td><td><div class="action-group"><button class="icon-btn" title="Sửa lịch học" onclick="openEditSchedule(${JSON.stringify(scheduleId(item))})"><i class="fa-solid fa-pen"></i></button><button class="icon-btn del" title="Xóa lịch học" onclick="deleteSchedule(${JSON.stringify(scheduleId(item))})"><i class="fa-regular fa-trash-can"></i></button></div></td></tr>`
+  ).join('') : '<tr><td colspan="7"><div class="empty-state"><i class="fa-regular fa-calendar-xmark"></i><strong>Chưa có lịch học</strong><span>Thêm lịch học để bắt đầu xây dựng thời khóa biểu.</span></div></td></tr>';
+}
+function renderTimetable() {
+  if (!$('timetableBody')) return;
+  if (scheduleLoadError) {
+    $('timetableBody').innerHTML = `<tr><td colspan="8"><div class="schedule-error">${escapeHTML(scheduleLoadError)}</div></td></tr>`;
+    return;
+  }
+  const selectedClass = $('timetableClassFilter').value;
+  const visible = schedules.filter(item => !selectedClass || item.lop === selectedClass);
+  const times = [...new Set(visible.map(item => `${item.gioBatDau || ''}|${item.gioKetThuc || ''}`))].sort((a,b) => a.localeCompare(b));
+  $('timetableBody').innerHTML = times.length ? times.map(time => {
+    const [start,end] = time.split('|');
+    const cells = Array.from({length:7},(_,index) => {
+      const day = index + 1;
+      const lessons = visible.filter(item => Number(item.thu) === day && item.gioBatDau === start && item.gioKetThuc === end);
+      return `<td>${lessons.map(item => `<div class="lesson"><strong>${escapeHTML(item.tenMonHoc || 'Môn học')}</strong><span>${escapeHTML(item.lop || '')} · ${escapeHTML(item.gioBatDau || '')}–${escapeHTML(item.gioKetThuc || '')}</span><span>${escapeHTML(item.phongHoc || 'Chưa xếp phòng')}${item.giangVien ? ` · ${escapeHTML(item.giangVien)}` : ''}</span></div>`).join('')}</td>`;
+    }).join('');
+    return `<tr><th>${escapeHTML(start)} – ${escapeHTML(end)}</th>${cells}</tr>`;
+  }).join('') : '<tr><td colspan="8"><div class="empty-state"><i class="fa-regular fa-calendar"></i><strong>Chưa có dữ liệu thời khóa biểu</strong><span>Hãy thêm lịch học để xem lịch theo tuần.</span></div></td></tr>';
+}
+function openScheduleModal() {
+  $('scheduleForm').reset();
+  $('scheduleEditId').value = '';
+  $('scheduleFormTitle').textContent = 'Thêm lịch học';
+  $('scheduleError').style.display = 'none';
+  $('saveScheduleBtn').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Lưu lịch học';
+  $('scheduleOverlay').classList.add('show');
+  $('scheduleSubject').focus();
+}
+function openEditSchedule(id) {
+  const item = schedules.find(schedule => String(scheduleId(schedule)) === String(id));
+  if (!item) return toast('Không tìm thấy lịch học','Hãy tải lại dữ liệu rồi thử lại.','error');
+  $('scheduleForm').reset();
+  $('scheduleEditId').value = id;
+  $('scheduleFormTitle').textContent = 'Chỉnh sửa lịch học';
+  $('scheduleError').style.display = 'none';
+  $('scheduleSubject').value = item.tenMonHoc || '';
+  $('scheduleClass').value = item.lop || '';
+  $('scheduleDay').value = String(item.thu || 1);
+  $('scheduleStart').value = item.gioBatDau || '';
+  $('scheduleEnd').value = item.gioKetThuc || '';
+  $('scheduleTeacher').value = item.giangVien || '';
+  $('scheduleRoom').value = item.phongHoc || '';
+  $('saveScheduleBtn').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Lưu thay đổi';
+  $('scheduleOverlay').classList.add('show');
+}
+async function saveSchedule(event) {
+  event.preventDefault();
+  const id = $('scheduleEditId').value;
+  const data = {
+    tenMonHoc:$('scheduleSubject').value.trim(), lop:$('scheduleClass').value.trim(),
+    thu:Number($('scheduleDay').value), gioBatDau:$('scheduleStart').value,
+    gioKetThuc:$('scheduleEnd').value, giangVien:$('scheduleTeacher').value.trim(),
+    phongHoc:$('scheduleRoom').value.trim()
+  };
+  const button = $('saveScheduleBtn'), error = $('scheduleError');
+  error.style.display = 'none';
+  button.disabled = true;
+  button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang lưu...';
+  try {
+    const payload = await request(id ? `${SCHEDULE_API}/${encodeURIComponent(id)}` : SCHEDULE_API, {
+      method:id ? 'PUT' : 'POST', body:JSON.stringify(data)
+    });
+    closeModal('scheduleOverlay');
+    toast(id ? 'Lịch học đã cập nhật' : 'Đã thêm lịch học',messageFrom(payload,'Dữ liệu đã được lưu.'));
+    await loadSchedules(false);
+  } catch (err) {
+    error.textContent = err.message;
+    error.style.display = 'block';
+  } finally {
+    button.disabled = false;
+    button.innerHTML = id ? '<i class="fa-solid fa-floppy-disk"></i> Lưu thay đổi' : '<i class="fa-solid fa-floppy-disk"></i> Lưu lịch học';
+  }
+}
+async function deleteSchedule(id) {
+  const item = schedules.find(schedule => String(scheduleId(schedule)) === String(id));
+  if (!item || !confirm(`Xóa lịch học ${item.tenMonHoc} – ${item.lop}?`)) return;
+  try {
+    const payload = await request(`${SCHEDULE_API}/${encodeURIComponent(id)}`,{method:'DELETE'});
+    toast('Đã xóa lịch học',messageFrom(payload,'Lịch học đã được xóa.'));
+    await loadSchedules(false);
+  } catch (error) {
+    toast('Không thể xóa lịch học',error.message,'error');
+  }
+}
+function exportCSV(){
+  if(!students.length)return toast('Chưa có dữ liệu','Không có sinh viên để xuất.','info');
+  const rows=[['MaSV','HoTen','Email','SoDienThoai','Lop','NgaySinh','GioiTinh'],...filteredStudents.map(s=>[studentId(s),s.hoTen,s.email,s.soDienThoai,s.lop,s.ngaySinh,s.gioiTinh])];
+  const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='danh-sach-sinh-vien.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Xuất dữ liệu thành công',`Đã tạo file CSV gồm ${filteredStudents.length} sinh viên.`);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal('formOverlay');closeModal('viewOverlay');closeModal('scheduleOverlay');toggleSidebar(false)}});
+$('year').textContent=new Date().getFullYear();
+loadData(false);
+loadSchedules(false);
 </script>
 </body>
 </html>
